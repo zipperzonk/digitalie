@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>admin — digitalie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0f0f0e;
+  --surface:#181817;
+  --border:#2a2a28;
+  --border-hi:#3d3d3a;
+  --fg:#e8e4dc;
+  --muted:#6a6860;
+  --accent:#c8b89a;
+  --accent-dim:#7a6e5e;
+  --danger:#c05a4a;
+  --ok:#5a9a6a;
+  --serif:'EB Garamond',Georgia,serif;
+  --mono:'DM Mono','Courier New',monospace;
+  --radius:6px;
+}
+
+html{background:var(--bg);color:var(--fg);min-height:100vh}
+body{font-family:var(--mono);max-width:700px;margin:0 auto;padding:2rem 1.2rem 6rem;font-size:.82rem}
+
+/* ── header ── */
+.admin-header{
+  padding-bottom:1.4rem;
+  border-bottom:1px solid var(--border);
+  margin-bottom:2rem;
+  display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+}
+.admin-title{
+  font-family:var(--serif);font-size:1.3rem;font-style:italic;
+  font-weight:400;color:var(--fg);letter-spacing:.04em;
+}
+.admin-title span{color:var(--muted);font-size:.9rem;margin-left:.4rem}
+.back-link{color:var(--muted);text-decoration:none;font-size:.7rem;letter-spacing:.08em}
+.back-link:hover{color:var(--accent)}
+
+/* ── auth block ── */
+#auth-section{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.6rem;margin-bottom:2rem;
+}
+.section-label{
+  font-size:.62rem;letter-spacing:.14em;color:var(--muted);
+  text-transform:uppercase;margin-bottom:1rem;
+}
+.field{margin-bottom:1rem}
+.field label{display:block;color:var(--muted);font-size:.7rem;letter-spacing:.08em;margin-bottom:.4rem}
+.field input,.field textarea,.field select{
+  width:100%;background:var(--bg);border:1px solid var(--border);
+  border-radius:var(--radius);color:var(--fg);font-family:var(--mono);
+  font-size:.8rem;padding:.6rem .8rem;outline:none;
+  transition:border-color .2s;
+}
+.field input:focus,.field textarea:focus{border-color:var(--border-hi)}
+.field textarea{resize:vertical;min-height:90px;line-height:1.6}
+.field small{display:block;color:var(--muted);font-size:.65rem;margin-top:.35rem}
+
+/* ── stato auth ── */
+#auth-status{
+  display:flex;align-items:center;gap:.5rem;
+  font-size:.72rem;letter-spacing:.06em;color:var(--muted);
+  margin-top:.8rem;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex-shrink:0}
+.dot.ok{background:var(--ok)}
+.dot.err{background:var(--danger)}
+
+/* ── form nuovo cap ── */
+#new-cap-section{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.6rem;margin-bottom:2rem;
+  opacity:.4;pointer-events:none;transition:opacity .3s;
+}
+#new-cap-section.enabled{opacity:1;pointer-events:auto}
+
+/* ── upload area ── */
+.upload-area{
+  border:1px dashed var(--border-hi);border-radius:var(--radius);
+  padding:2rem 1rem;text-align:center;cursor:pointer;
+  transition:border-color .2s,background .2s;position:relative;
+  color:var(--muted);
+}
+.upload-area:hover,.upload-area.dragover{
+  border-color:var(--accent-dim);background:rgba(200,184,154,.04);
+}
+.upload-area input[type=file]{
+  position:absolute;inset:0;opacity:0;cursor:pointer;
+}
+.upload-area .icon{font-size:1.6rem;margin-bottom:.5rem;display:block}
+.upload-area .hint{font-size:.7rem;letter-spacing:.06em}
+.preview-wrap{
+  margin-top:1rem;display:none;align-items:center;gap:1rem;
+}
+.preview-wrap.show{display:flex}
+.preview-circle{
+  width:64px;height:64px;border-radius:50%;overflow:hidden;
+  border:2px solid var(--border-hi);flex-shrink:0;background:#222;
+}
+.preview-circle img{width:100%;height:100%;object-fit:cover}
+.preview-info{color:var(--muted);font-size:.7rem;line-height:1.6}
+.preview-info strong{color:var(--fg)}
+
+/* ── num cap ── */
+.cap-num-row{display:flex;align-items:center;gap:.8rem;margin-bottom:1rem}
+.cap-num-row .field{flex:1;margin-bottom:0}
+.cap-badge{
+  background:var(--border);border-radius:var(--radius);
+  padding:.3rem .7rem;font-size:.72rem;color:var(--muted);
+  white-space:nowrap;
+}
+
+/* ── bottoni ── */
+.btn{
+  display:inline-flex;align-items:center;gap:.4rem;
+  padding:.55rem 1.1rem;border-radius:var(--radius);
+  font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;
+  border:1px solid var(--border-hi);background:transparent;
+  color:var(--fg);cursor:pointer;transition:background .2s,border-color .2s;
+}
+.btn:hover{background:var(--border);border-color:var(--accent-dim)}
+.btn.primary{
+  background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:400;
+}
+.btn.primary:hover{background:#d4c4a8;border-color:#d4c4a8}
+.btn.primary:disabled{opacity:.4;cursor:not-allowed}
+.btn-row{display:flex;gap:.6rem;justify-content:flex-end;margin-top:1.4rem;flex-wrap:wrap}
+
+/* ── log ── */
+#log{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1rem 1.2rem;
+  font-size:.72rem;line-height:1.8;color:var(--muted);
+  display:none;margin-bottom:2rem;
+}
+#log.show{display:block}
+.log-line{display:flex;gap:.6rem;align-items:baseline}
+.log-line .ts{color:var(--border-hi);flex-shrink:0;font-size:.65rem}
+.log-line .ok{color:var(--ok)}
+.log-line .err{color:var(--danger)}
+.log-line .inf{color:var(--accent)}
+
+/* ── progress bar ── */
+.progress-wrap{margin-top:1rem;display:none}
+.progress-wrap.show{display:block}
+.progress-bar{
+  height:3px;background:var(--border);border-radius:2px;overflow:hidden;
+}
+.progress-fill{
+  height:100%;background:var(--accent);border-radius:2px;
+  width:0%;transition:width .3s ease;
+}
+.progress-label{font-size:.65rem;color:var(--muted);margin-top:.4rem}
+
+/* ── lista cap esistenti ── */
+#caps-list-section{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1.6rem;
+}
+.caps-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));
+  gap:6px;margin-top:1rem;
+}
+.cap-pill{
+  aspect-ratio:1;border-radius:50%;border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.58rem;color:var(--muted);overflow:hidden;position:relative;
+  background:var(--bg);
+}
+.cap-pill img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.cap-pill span{position:relative;z-index:1;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.cap-pill.has-img span{color:#fff}
+
+hr.sep{border:none;border-top:1px solid var(--border);margin:1.4rem 0}
+</style>
+</head>
+<body>
+
+<header class="admin-header">
+  <div class="admin-title">digitalie <span>/ admin</span></div>
+  <a class="back-link" href="index.html">← sito</a>
+</header>
+
+<!-- LOG -->
+<div id="log"></div>
+
+<!-- AUTH -->
+<section id="auth-section">
+  <p class="section-label">connessione github</p>
+  <div class="field">
+    <label>GitHub Personal Access Token</label>
+    <input type="password" id="gh-token" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off">
+    <small>Vai su github.com → Settings → Developer settings → Personal access tokens → Tokens (classic) → New token → spunta <strong>repo</strong></small>
+  </div>
+  <div class="field">
+    <label>Repository</label>
+    <input type="text" id="gh-repo" placeholder="tuonome/digitalie">
+    <small>Il nome del tuo repo su GitHub (es. mariorossi/digitalie)</small>
+  </div>
+  <div class="field">
+    <label>Branch</label>
+    <input type="text" id="gh-branch" value="main">
+  </div>
+  <button class="btn primary" onclick="checkAuth()">verifica connessione</button>
+  <div id="auth-status"><span class="dot" id="auth-dot"></span><span id="auth-msg">non connesso</span></div>
+</section>
+
+<!-- NUOVO CAP -->
+<section id="new-cap-section">
+  <p class="section-label">nuovo capitolo</p>
+
+  <div class="cap-num-row">
+    <div class="field">
+      <label>numero capitolo</label>
+      <input type="number" id="cap-num" min="1" value="40">
+    </div>
+    <div class="cap-badge" id="cap-badge">cap 40</div>
+  </div>
+
+  <!-- upload foto -->
+  <div class="field">
+    <label>fotografia</label>
+    <div class="upload-area" id="upload-area">
+      <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp">
+      <span class="icon">⊙</span>
+      <span class="hint">trascina qui la foto oppure clicca per scegliere</span>
+    </div>
+    <div class="preview-wrap" id="preview-wrap">
+      <div class="preview-circle"><img id="preview-img" src="" alt=""></div>
+      <div class="preview-info">
+        <strong id="preview-name">—</strong><br>
+        <span id="preview-size">—</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="field">
+    <label>testo prima della foto</label>
+    <textarea id="text-before" placeholder="Testo introduttivo del capitolo…"></textarea>
+  </div>
+
+  <div class="field">
+    <label>testo dopo la foto <span style="color:var(--muted)">(opzionale, in corsivo)</span></label>
+    <textarea id="text-after" placeholder="Nota, citazione o testo conclusivo…"></textarea>
+  </div>
+
+  <div class="progress-wrap" id="progress-wrap">
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-label" id="progress-label">…</div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn" onclick="resetForm()">reset</button>
+    <button class="btn primary" id="publish-btn" onclick="publishCap()" disabled>pubblica capitolo →</button>
+  </div>
+</section>
+
+<!-- LISTA CAP -->
+<section id="caps-list-section">
+  <p class="section-label">capitoli nel sito</p>
+  <div class="caps-grid" id="caps-grid">
+    <span style="color:var(--muted);font-size:.7rem">connettiti per vedere</span>
+  </div>
+</section>
+
+<script>
+// ── stato globale ──────────────────────────────────────────────────────────────
+const S = {
+  token: '', repo: '', branch: 'main',
+  authed: false,
+  file: null, fileB64: null,
+  caps: []   // {n, imgFile, textBefore, textAfter}
+};
+
+// ── persistenza token (localStorage) ──────────────────────────────────────────
+window.addEventListener('load', () => {
+  const saved = localStorage.getItem('dg_token');
+  if(saved) document.getElementById('gh-token').value = saved;
+  const repo = localStorage.getItem('dg_repo');
+  if(repo) document.getElementById('gh-repo').value = repo;
+  const branch = localStorage.getItem('dg_branch');
+  if(branch) document.getElementById('gh-branch').value = branch;
+
+  // aggiorna badge cap num
+  document.getElementById('cap-num').addEventListener('input', e => {
+    document.getElementById('cap-badge').textContent = 'cap ' + (e.target.value || '?');
+    checkPublishBtn();
+  });
+});
+
+// ── log ────────────────────────────────────────────────────────────────────────
+function log(msg, type='inf'){
+  const el = document.getElementById('log');
+  el.classList.add('show');
+  const now = new Date().toLocaleTimeString('it', {hour:'2-digit',minute:'2-digit',second:'2-digit'});
+  el.innerHTML += `<div class="log-line"><span class="ts">${now}</span><span class="${type}">${msg}</span></div>`;
+  el.scrollTop = el.scrollHeight;
+}
+
+// ── progress ───────────────────────────────────────────────────────────────────
+function setProgress(pct, label){
+  const w = document.getElementById('progress-wrap');
+  w.classList.add('show');
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-label').textContent = label;
+}
+function hideProgress(){ document.getElementById('progress-wrap').classList.remove('show') }
+
+// ── github API ─────────────────────────────────────────────────────────────────
+async function ghFetch(path, opts={}){
+  const url = `https://api.github.com/repos/${S.repo}/${path}`;
+  const res = await fetch(url, {
+    headers: {
+      'Authorization': `token ${S.token}`,
+      'Accept': 'application/vnd.github.v3+json',
+      'Content-Type': 'application/json',
+      ...(opts.headers||{})
+    },
+    ...opts
+  });
+  if(!res.ok){
+    const err = await res.json().catch(()=>({message:res.statusText}));
+    throw new Error(`GitHub ${res.status}: ${err.message}`);
+  }
+  return res.status === 204 ? null : res.json();
+}
+
+async function getFileSha(path){
+  try {
+    const data = await ghFetch(`contents/${path}?ref=${S.branch}`);
+    return data.sha;
+  } catch(e){ return null }
+}
+
+async function putFile(path, content, message, sha=null){
+  const body = { message, content, branch: S.branch };
+  if(sha) body.sha = sha;
+  return ghFetch('contents/' + path, { method:'PUT', body: JSON.stringify(body) });
+}
+
+// ── auth ───────────────────────────────────────────────────────────────────────
+async function checkAuth(){
+  S.token  = document.getElementById('gh-token').value.trim();
+  S.repo   = document.getElementById('gh-repo').value.trim();
+  S.branch = document.getElementById('gh-branch').value.trim() || 'main';
+
+  if(!S.token || !S.repo){ log('Inserisci token e repository', 'err'); return; }
+
+  localStorage.setItem('dg_token', S.token);
+  localStorage.setItem('dg_repo',  S.repo);
+  localStorage.setItem('dg_branch',S.branch);
+
+  log('verifica connessione…');
+  try {
+    const info = await ghFetch('');
+    S.authed = true;
+    setDot('ok', `connesso a ${info.full_name}`);
+    log(`repo: ${info.full_name} (${info.default_branch})`, 'ok');
+    document.getElementById('new-cap-section').classList.add('enabled');
+    await loadExistingCaps();
+  } catch(e){
+    setDot('err', 'errore: ' + e.message);
+    log('connessione fallita: ' + e.message, 'err');
+  }
+}
+
+function setDot(cls, msg){
+  const dot = document.getElementById('auth-dot');
+  dot.className = 'dot ' + cls;
+  document.getElementById('auth-msg').textContent = msg;
+}
+
+// ── carica cap esistenti ───────────────────────────────────────────────────────
+async function loadExistingCaps(){
+  log('carico lista capitoli…');
+  try {
+    const files = await ghFetch(`contents/cap?ref=${S.branch}`);
+    S.caps = files
+      .filter(f => /^cap\d+\.html$/.test(f.name))
+      .map(f => parseInt(f.name.replace(/\D/g,''), 10))
+      .sort((a,b)=>a-b);
+
+    // suggerisci prossimo numero
+    const next = S.caps.length ? Math.max(...S.caps) + 1 : 1;
+    document.getElementById('cap-num').value = next;
+    document.getElementById('cap-badge').textContent = 'cap ' + next;
+
+    renderCapGrid();
+    log(`trovati ${S.caps.length} capitoli`, 'ok');
+  } catch(e){
+    log('impossibile caricare la lista: ' + e.message, 'err');
+  }
+}
+
+function renderCapGrid(){
+  const grid = document.getElementById('caps-grid');
+  grid.innerHTML = '';
+  S.caps.forEach(n => {
+    const pill = document.createElement('div');
+    pill.className = 'cap-pill';
+    pill.title = 'cap ' + n;
+    pill.innerHTML = `<span>${n}</span>`;
+    grid.appendChild(pill);
+  });
+  // bottone aggiungi
+  const add = document.createElement('div');
+  add.className = 'cap-pill';
+  add.style.cssText = 'border-style:dashed;cursor:pointer;color:var(--accent)';
+  add.title = 'scorri su per aggiungere';
+  add.innerHTML = '<span>+</span>';
+  add.onclick = () => document.getElementById('cap-num').scrollIntoView({behavior:'smooth'});
+  grid.appendChild(add);
+}
+
+// ── file upload ────────────────────────────────────────────────────────────────
+const fileInput = document.getElementById('file-input');
+const uploadArea = document.getElementById('upload-area');
+
+fileInput.addEventListener('change', e => handleFile(e.target.files[0]));
+
+uploadArea.addEventListener('dragover', e => { e.preventDefault(); uploadArea.classList.add('dragover') });
+uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+uploadArea.addEventListener('drop', e => {
+  e.preventDefault();
+  uploadArea.classList.remove('dragover');
+  handleFile(e.dataTransfer.files[0]);
+});
+
+function handleFile(file){
+  if(!file) return;
+  if(!file.type.startsWith('image/')){ log('Seleziona un file immagine (jpg, png, webp)', 'err'); return; }
+
+  S.file = file;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    const dataUrl = ev.target.result;
+    S.fileB64 = dataUrl.split(',')[1];
+
+    document.getElementById('preview-img').src = dataUrl;
+    document.getElementById('preview-name').textContent = file.name;
+    document.getElementById('preview-size').textContent = (file.size/1024).toFixed(0) + ' KB · ' + file.type.split('/')[1].toUpperCase();
+    document.getElementById('preview-wrap').classList.add('show');
+    checkPublishBtn();
+  };
+  reader.readAsDataURL(file);
+}
+
+function checkPublishBtn(){
+  const btn = document.getElementById('publish-btn');
+  const n = parseInt(document.getElementById('cap-num').value, 10);
+  btn.disabled = !(S.authed && S.file && n > 0);
+}
+
+// ── helper: genera HTML cap ────────────────────────────────────────────────────
+function makeCapHTML(n, imgFile, textBefore, textAfter){
+  const prevN = n > 1 ? n - 1 : 39;
+  const nextN = n + 1;  // next might not exist yet, that's ok
+
+  const paras = txt => txt.trim()
+    ? txt.trim().split(/\n+/).map(l => `<p>${l.trim()}</p>`).join('\n  ')
+    : '';
+
+  const beforeBlock = textBefore.trim()
+    ? `\n  <div class="cap-text">\n  ${paras(textBefore)}\n  </div>` : '';
+  const afterBlock = textAfter.trim()
+    ? `\n  <div class="cap-text after">\n  ${paras(textAfter)}\n  </div>` : '';
+
+  return `<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cap ${n} — digitalie</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="../index.html">digitalie</a><nav class="site-nav"><a href="../del-perche.html">del perché</a><a href="../del-testo.html">del testo</a><a href="../di-me.html">di me</a></nav></header>
+<div class="cap-page">
+  <nav class="cap-nav">
+    <a href="cap${String(prevN).padStart(2,'0')}.html">← cap ${prevN}</a>
+    <a href="../index.html">indice</a>
+    <a href="cap${String(nextN).padStart(2,'0')}.html">cap ${nextN} →</a>
+  </nav>
+  <p class="cap-number">cap ${n}</p>${beforeBlock}
+  <div class="cap-porthole-wrap">
+    <div class="cap-porthole"><img src="../img/${imgFile}" alt="cap ${n}"></div>
+    <span class="expand-hint">passa il mouse per espandere</span>
+  </div>${afterBlock}
+</div>
+<footer class="site-footer">digitalie</footer>
+<script>
+(function(){
+  var wrap=document.querySelector('.cap-porthole-wrap');
+  if(!wrap)return;
+  wrap.addEventListener('mouseenter',function(){wrap.classList.add('expanded')});
+  wrap.addEventListener('mouseleave',function(){wrap.classList.remove('expanded')});
+  wrap.querySelector('.cap-porthole').addEventListener('click',function(e){e.preventDefault();wrap.classList.toggle('expanded')});
+})();
+<\/script>
+</body>
+</html>`;
+}
+
+// ── helper: aggiorna index.html aggiungendo la nuova cella ────────────────────
+function addCapToIndex(indexHtml, n, imgFile){
+  // costruisci la nuova cella
+  const newItem =
+    `<a class="grid-item" href="cap/cap${String(n).padStart(2,'0')}.html">` +
+    `<div class="porthole"><img src="img/${imgFile}" alt="cap ${n}" loading="lazy"></div>` +
+    `<span class="grid-label">cap ${n}</span></a>`;
+
+  // inserisci prima di </div> finale della griglia
+  if(indexHtml.includes('</div>')) {
+    return indexHtml.replace(/(<\/div>\s*<footer)/, newItem + '\n$1');
+  }
+  return indexHtml + newItem;
+}
+
+// ── pubblica ───────────────────────────────────────────────────────────────────
+async function publishCap(){
+  if(!S.authed || !S.file || !S.fileB64){ log('dati mancanti', 'err'); return; }
+
+  const n         = parseInt(document.getElementById('cap-num').value, 10);
+  const textBefore= document.getElementById('text-before').value;
+  const textAfter = document.getElementById('text-after').value;
+  const ext       = S.file.name.split('.').pop().toLowerCase() || 'jpg';
+  const imgFile   = `cap${String(n).padStart(2,'0')}.${ext}`;
+  const capFile   = `cap${String(n).padStart(2,'0')}.html`;
+
+  const btn = document.getElementById('publish-btn');
+  btn.disabled = true;
+  document.getElementById('log').innerHTML = '';
+
+  try {
+    // 1. carica immagine
+    setProgress(10, 'caricamento immagine…');
+    log(`upload immagine → img/${imgFile}`);
+    const imgSha = await getFileSha(`img/${imgFile}`);
+    await putFile(`img/${imgFile}`, S.fileB64, `add image cap ${n}`, imgSha);
+    log(`immagine caricata ✓`, 'ok');
+
+    // 2. genera e carica HTML del cap
+    setProgress(40, 'generazione pagina cap…');
+    log(`generazione cap/${capFile}`);
+    const capHtml   = makeCapHTML(n, imgFile, textBefore, textAfter);
+    const capB64    = btoa(unescape(encodeURIComponent(capHtml)));
+    const capSha    = await getFileSha(`cap/${capFile}`);
+    await putFile(`cap/${capFile}`, capB64, `add cap ${n}`, capSha);
+    log(`pagina cap/${capFile} caricata ✓`, 'ok');
+
+    // 3. aggiorna index.html
+    setProgress(70, 'aggiornamento index.html…');
+    log('lettura index.html…');
+    const indexData = await ghFetch(`contents/index.html?ref=${S.branch}`);
+    const indexHtml = decodeURIComponent(escape(atob(indexData.content.replace(/\n/g,''))));
+    const newIndex  = addCapToIndex(indexHtml, n, imgFile);
+    const newIdxB64 = btoa(unescape(encodeURIComponent(newIndex)));
+    await putFile('index.html', newIdxB64, `add cap ${n} to index`, indexData.sha);
+    log('index.html aggiornato ✓', 'ok');
+
+    setProgress(100, 'pubblicato!');
+    log(`✓ cap ${n} pubblicato con successo`, 'ok');
+    log('GitHub Pages si aggiorna in ~30 secondi', 'inf');
+
+    // aggiorna lista locale
+    if(!S.caps.includes(n)){ S.caps.push(n); S.caps.sort((a,b)=>a-b); }
+    renderCapGrid();
+
+    // suggerisci il prossimo
+    const nextN = Math.max(...S.caps) + 1;
+    document.getElementById('cap-num').value = nextN;
+    document.getElementById('cap-badge').textContent = 'cap ' + nextN;
+
+    setTimeout(hideProgress, 3000);
+
+  } catch(e){
+    log('errore: ' + e.message, 'err');
+    setProgress(0, 'errore — riprova');
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// ── reset form ─────────────────────────────────────────────────────────────────
+function resetForm(){
+  document.getElementById('file-input').value = '';
+  document.getElementById('text-before').value = '';
+  document.getElementById('text-after').value = '';
+  document.getElementById('preview-wrap').classList.remove('show');
+  document.getElementById('preview-img').src = '';
+  S.file = null; S.fileB64 = null;
+  hideProgress();
+  checkPublishBtn();
+}
+</script>
+</body>
+</html>

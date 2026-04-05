@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cap 12 — digitalie</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="../index.html">digitalie</a><nav class="site-nav"><a href="../del-perche.html">del perché</a><a href="../del-testo.html">del testo</a><a href="../di-me.html">di me</a></nav></header>
+<div class="cap-page">
+  <nav class="cap-nav">
+    <a href="cap11.html">← cap 11</a>
+    <a href="../index.html">indice</a>
+    <a href="cap13.html">cap 13 →</a>
+  </nav>
+  <p class="cap-number">cap 12</p>
+  <div class="cap-text"><p>Sub AllOmbraDellUltimoSole(p as Pescatore)</p><p>Dim Sorriso as Long</p><p>Sorriso = CLng(Now)</p><p>UltimoSole = True</p><p>p.SolcoLungoIlViso = Int(Sorriso)</p><p>p.Assopisci()</p><p>End Sub</p></div>
+  <div class="cap-porthole-wrap">
+    <div class="cap-porthole"><img src="../img/P1150196.jpg" alt="cap 12"></div>
+    <span class="expand-hint">passa il mouse per espandere</span>
+  </div>
+  
+</div>
+<footer class="site-footer">digitalie</footer>
+<script>
+(function(){
+  var wrap = document.querySelector('.cap-porthole-wrap');
+  if(!wrap) return;
+  var ph = wrap.querySelector('.cap-porthole');
+  if(!ph) return;
+
+  // expand on mouseenter, collapse on mouseleave
+  wrap.addEventListener('mouseenter', function(){
+    wrap.classList.add('expanded');
+  });
+  wrap.addEventListener('mouseleave', function(){
+    wrap.classList.remove('expanded');
+  });
+
+  // click toggling for touch devices
+  ph.addEventListener('click', function(e){
+    e.preventDefault();
+    wrap.classList.toggle('expanded');
+  });
+})();
+</script>
+
+</body>
+</html>

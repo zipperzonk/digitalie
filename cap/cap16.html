@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cap 16 — digitalie</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="../index.html">digitalie</a><nav class="site-nav"><a href="../del-perche.html">del perché</a><a href="../del-testo.html">del testo</a><a href="../di-me.html">di me</a></nav></header>
+<div class="cap-page">
+  <nav class="cap-nav">
+    <a href="cap15.html">← cap 15</a>
+    <a href="../index.html">indice</a>
+    <a href="cap17.html">cap 17 →</a>
+  </nav>
+  <p class="cap-number">cap 16</p>
+  <div class="cap-text"><p>Quella sera, il film che aveva visto si svolgeva nelle foreste dell’India. All’uscita del cinema, aperse gli occhi sulla via, tornò a chiuderli, a riaprirli: non vedeva niente. Assolutamente niente. Nelle ore in cui era restato là dentro, la nebbia aveva invaso la città, una nebbia spessa, opaca che mescolava le luci in bagliori senza forma nè luogo.</p></div>
+  <div class="cap-porthole-wrap">
+    <div class="cap-porthole"><img src="../img/P1120560.jpg" alt="cap 16"></div>
+    <span class="expand-hint">passa il mouse per espandere</span>
+  </div>
+  
+</div>
+<footer class="site-footer">digitalie</footer>
+<script>
+(function(){
+  var wrap = document.querySelector('.cap-porthole-wrap');
+  if(!wrap) return;
+  var ph = wrap.querySelector('.cap-porthole');
+  if(!ph) return;
+
+  // expand on mouseenter, collapse on mouseleave
+  wrap.addEventListener('mouseenter', function(){
+    wrap.classList.add('expanded');
+  });
+  wrap.addEventListener('mouseleave', function(){
+    wrap.classList.remove('expanded');
+  });
+
+  // click toggling for touch devices
+  ph.addEventListener('click', function(e){
+    e.preventDefault();
+    wrap.classList.toggle('expanded');
+  });
+})();
+</script>
+
+</body>
+</html>

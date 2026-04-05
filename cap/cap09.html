@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cap 9 — digitalie</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="../index.html">digitalie</a><nav class="site-nav"><a href="../del-perche.html">del perché</a><a href="../del-testo.html">del testo</a><a href="../di-me.html">di me</a></nav></header>
+<div class="cap-page">
+  <nav class="cap-nav">
+    <a href="cap08.html">← cap 8</a>
+    <a href="../index.html">indice</a>
+    <a href="cap10.html">cap 10 →</a>
+  </nav>
+  <p class="cap-number">cap 9</p>
+  <div class="cap-text"><p>Sotto l’accattivante sottana del consumismo si agita la città, il territorio dei pazzi: una landa di cemento in cui le termiti seguono percorsi pre-tracciati, dove lo scambio umano si presenta non di rado come un falso scambio che porta il treno dei rapporti sul binario morto dell’egoismo metropolitano. Il termitaio: una fucina di nevrosi e di morte dove si consuma l’ingenuo orgasmo della filosofia positivista</p></div>
+  <div class="cap-porthole-wrap">
+    <div class="cap-porthole"><img src="../img/P6080781.jpg" alt="cap 9"></div>
+    <span class="expand-hint">passa il mouse per espandere</span>
+  </div>
+  
+</div>
+<footer class="site-footer">digitalie</footer>
+<script>
+(function(){
+  var wrap = document.querySelector('.cap-porthole-wrap');
+  if(!wrap) return;
+  var ph = wrap.querySelector('.cap-porthole');
+  if(!ph) return;
+
+  // expand on mouseenter, collapse on mouseleave
+  wrap.addEventListener('mouseenter', function(){
+    wrap.classList.add('expanded');
+  });
+  wrap.addEventListener('mouseleave', function(){
+    wrap.classList.remove('expanded');
+  });
+
+  // click toggling for touch devices
+  ph.addEventListener('click', function(e){
+    e.preventDefault();
+    wrap.classList.toggle('expanded');
+  });
+})();
+</script>
+
+</body>
+</html>

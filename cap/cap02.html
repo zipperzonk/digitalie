@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cap 2 — digitalie</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="../index.html">digitalie</a><nav class="site-nav"><a href="../del-perche.html">del perché</a><a href="../del-testo.html">del testo</a><a href="../di-me.html">di me</a></nav></header>
+<div class="cap-page">
+  <nav class="cap-nav">
+    <a href="cap01.html">← cap 1</a>
+    <a href="../index.html">indice</a>
+    <a href="cap03.html">cap 3 →</a>
+  </nav>
+  <p class="cap-number">cap 2</p>
+  <div class="cap-text"><p>Il Dr. Korotkov ha creato, con il suo team, un dispositivo che non solo è in grado di fotografare i campi energetici del corpo umano e delle piante, ma è anche in grado di dimostrare l’efficienza di rimedi medici per specifiche condizioni di salute. Il dispositivo si chiama GDV, e secondo Korotkov, fa sembrare i vecchi dispositivi Kirilian una bicicletta comparata ad una Mercedes.</p></div>
+  <div class="cap-porthole-wrap">
+    <div class="cap-porthole"><img src="../img/P7312642a.jpg" alt="cap 2"></div>
+    <span class="expand-hint">passa il mouse per espandere</span>
+  </div>
+  <div class="cap-text after"><p>E ‘l troppo asciutto ancora, Ch’abbia il grembo ripien d’irti, e spinosi Virgulti, e sterpi.</p></div>
+</div>
+<footer class="site-footer">digitalie</footer>
+<script>
+(function(){
+  var wrap = document.querySelector('.cap-porthole-wrap');
+  if(!wrap) return;
+  var ph = wrap.querySelector('.cap-porthole');
+  if(!ph) return;
+
+  // expand on mouseenter, collapse on mouseleave
+  wrap.addEventListener('mouseenter', function(){
+    wrap.classList.add('expanded');
+  });
+  wrap.addEventListener('mouseleave', function(){
+    wrap.classList.remove('expanded');
+  });
+
+  // click toggling for touch devices
+  ph.addEventListener('click', function(e){
+    e.preventDefault();
+    wrap.classList.toggle('expanded');
+  });
+})();
+</script>
+
+</body>
+</html>

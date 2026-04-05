@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cap 1 — digitalie</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header class="site-header"><a class="site-title" href="../index.html">digitalie</a><nav class="site-nav"><a href="../del-perche.html">del perché</a><a href="../del-testo.html">del testo</a><a href="../di-me.html">di me</a></nav></header>
+<div class="cap-page">
+  <nav class="cap-nav">
+    <a href="cap39.html">← cap 39</a>
+    <a href="../index.html">indice</a>
+    <a href="cap02.html">cap 2 →</a>
+  </nav>
+  <p class="cap-number">cap 1</p>
+  <div class="cap-text"><p>Vero è che il nostro lupo della steppa ha scoperto in sé almeno la duplicità faustiana, ha trovato che l’unità del suo corpo non contiene un’unità di spirito. Egli vorrebbe o vincere il lupo che ha dentro e diventare uomo oppure rinunciare all’uomo e vivere per lo meno da lupo una vita unitaria e intera. Probabilmente non ha mai osservato un lupo vero. In tal caso avrebbe forse visto che anche le bestie non hanno un’anima sola, che le belle forme del loro corpo nascondono una pluralità di aspirazioni e di stati d’animo, che anche il lupo contiene abissi, anche il lupo soffre.</p><p>Carri fiammeggianti, cavalli alati, ippogrifi, draghi, streghe, angeli, ufo. Da sempre gli uomini scrutano il cielo in cerca di qualcosa di altro, di alto. È dal cielo che l’uomo aspetta un segnale cruciale, un cenno che dia un senno al quotidiano strisciare, al sudare, al faticare per mangiare.</p></div>
+  <div class="cap-porthole-wrap">
+    <div class="cap-porthole"><img src="../img/P4040341a.jpg" alt="cap 1"></div>
+    <span class="expand-hint">passa il mouse per espandere</span>
+  </div>
+  <div class="cap-text after"><p>Quando gli dei seppero che Fenrir veniva allevato assieme a Hel e il Miðgarðsormr a Jötunheimr, la terra dei giganti, decisero di farli portare al loro cospetto perché Odino decidesse cosa farne: le profezie dicevano che da simili creature non sarebbero venute che disgrazie. Mentre Hel fu inviata a regnare negli inferi, e il Miðgarðsormr inabissato sul fondo dell’oceano, non sapendo che fare con Fenrir, gli Dei lo tennero presso di loro.</p></div>
+</div>
+<footer class="site-footer">digitalie</footer>
+<script>
+(function(){
+  var wrap = document.querySelector('.cap-porthole-wrap');
+  if(!wrap) return;
+  var ph = wrap.querySelector('.cap-porthole');
+  if(!ph) return;
+
+  // expand on mouseenter, collapse on mouseleave
+  wrap.addEventListener('mouseenter', function(){
+    wrap.classList.add('expanded');
+  });
+  wrap.addEventListener('mouseleave', function(){
+    wrap.classList.remove('expanded');
+  });
+
+  // click toggling for touch devices
+  ph.addEventListener('click', function(e){
+    e.preventDefault();
+    wrap.classList.toggle('expanded');
+  });
+})();
+</script>
+
+</body>
+</html>
